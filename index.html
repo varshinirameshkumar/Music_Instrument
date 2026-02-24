@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Cute Kalimba</title>
+    <style>
+        :root {
+            --bg: #fdf2f8;
+            --wood: #ffedda;
+            --accent: #fda4af;
+            --tine: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Segoe UI', cursive, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #9f1239;
+        }
+
+        .controls { text-align: center; margin-bottom: 20px; }
+
+        .kalimba-frame {
+            background: var(--wood);
+            padding: 40px 60px;
+            border-radius: 40px 40px 80px 80px;
+            box-shadow: 0 15px 0 #e5d3c0, 0 30px 60px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            border: 6px solid white;
+        }
+
+        .tine {
+            width: 30px;
+            background: linear-gradient(to bottom, #fff, #f3f4f6);
+            border-radius: 0 0 20px 20px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            padding-bottom: 12px;
+            transition: 0.1s transform;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tine span { font-size: 10px; font-weight: bold; color: #fb7185; margin-top: 5px; }
+        .tine b { font-size: 12px; margin-bottom: 5px; }
+
+        .tine:active, .tine.active {
+            transform: translateY(12px);
+            background: var(--accent);
+            color: white;
+        }
+
+        button#start-btn {
+            padding: 12px 24px;
+            background: #fb7185;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #e11d48;
+        }
+        
+        button#start-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        .song-book {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <h1>🌸 Sakura Chimes 🌸</h1>
+        <button id="start-btn">Tap to Start Music</button>
+    </div>
+
+    <div class="kalimba-frame">
+        <div class="tine" data-note="196.00" data-key="z" style="height: 140px;"><span>Z</span><b>G3</b></div>
+        <div class="tine" data-note="220.00" data-key="x" style="height: 160px;"><span>X</span><b>A3</b></div>
+        <div class="tine" data-note="246.94" data-key="c" style="height: 180px;"><span>C</span><b>B3</b></div>
+        <div class="tine" data-note="261.63" data-key="v" style="height: 200px;"><span>V</span><b>C4</b></div>
+        <div class="tine" data-note="293.66" data-key="b" style="height: 220px;"><span>B</span><b>D4</b></div>
+        <div class="tine" data-note="329.63" data-key="n" style="height: 240px;"><span>N</span><b>E4</b></div>
+        <div class="tine" data-note="349.23" data-key="m" style="height: 260px;"><span>M</span><b>F4</b></div>
+        
+        <div class="tine" data-note="392.00" data-key="a" style="height: 240px;"><span>A</span><b>G4</b></div>
+        <div class="tine" data-note="440.00" data-key="s" style="height: 220px;"><span>S</span><b>A4</b></div>
+        <div class="tine" data-note="493.88" data-key="d" style="height: 200px;"><span>D</span><b>B4</b></div>
+        <div class="tine" data-note="523.25" data-key="f" style="height: 180px;"><span>F</span><b>C5</b></div>
+        <div class="tine" data-note="587.33" data-key="g" style="height: 160px;"><span>G</span><b>D5</b></div>
+        <div class="tine" data-note="659.25" data-key="h" style="height: 140px;"><span>H</span><b>E5</b></div>
+        <div class="tine" data-note="698.46" data-key="j" style="height: 120px;"><span>J</span><b>F5</b></div>
+        <div class="tine" data-note="783.99" data-key="k" style="height: 100px;"><span>K</span><b>G5</b></div>
+    </div>
+
+    <div class="song-book">
+        <strong>📖 Song Book (Type these letters):</strong><br>
+        🎵 <b>Twinkle Twinkle:</b> V V A A S S A — M M N N B B V<br>
+        🎵 <b>Jingle Bells:</b> N N N — N N N — N A V B N<br>
+        🎵 <b>Interstellar Main Theme</b> H K — H K — H K — H K (Repeat faster)<br>
+        🎵 <b>Harry Potter Theme (Hedwig's Theme)</b> V M A S M — K J S — M A S B C V</b> N N N — V J N — V J N<br>
+    </div>
+
+    <script>
+        let audioCtx;
+
+        document.getElementById('start-btn').addEventListener('click', () => {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            document.getElementById('start-btn').style.display = 'none';
+        });
+
+        function playChime(freq) {
+            if(!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // Add a tiny bit of "attack" noise for the wooden hit sound
+            const click = audioCtx.createOscillator();
+            const clickGain = audioCtx.createGain();
+            click.frequency.setValueAtTime(1000, audioCtx.currentTime);
+            clickGain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            clickGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+
+            osc.connect(gain);
+            click.connect(clickGain);
+            gain.connect(audioCtx.destination);
+            clickGain.connect(audioCtx.destination);
+
+            osc.start();
+            click.start();
+            osc.stop(audioCtx.currentTime + 1.5);
+            click.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function handleNote(el) {
+            playChime(parseFloat(el.dataset.note));
+            el.classList.add('active');
+            setTimeout(() => el.classList.remove('active'), 150);
+        }
+
+        document.querySelectorAll('.tine').forEach(tine => {
+            tine.addEventListener('mousedown', () => handleNote(tine));
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+            const key = e.key.toLowerCase();
+            const tine = document.querySelector(`.tine[data-key="${key}"]`);
+            if (tine) handleNote(tine);
+        });
+    </script>
+</body>
+</html>
